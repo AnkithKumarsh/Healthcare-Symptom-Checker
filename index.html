@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediGuide AI – Your Intelligent Health Assistant</title>
+  <meta name="description" content="MediGuide AI is an educational healthcare assistant that helps you understand symptoms, possible conditions, and when to seek medical care." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <div class="logo" id="logo-home">
+        <span class="logo-icon">🩺</span>
+        <span class="logo-text">MediGuide<span class="logo-ai">AI</span></span>
+      </div>
+      <nav class="header-nav">
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#disclaimer-section" class="nav-link">Disclaimer</a>
+      </nav>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        Educational Use Only
+      </div>
+    </div>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-chip">
+        <span>🤖</span> AI-Powered Health Insights
+      </div>
+      <h1 class="hero-title">
+        Understand Your <br />
+        <span class="gradient-text">Symptoms Smarter</span>
+      </h1>
+      <p class="hero-subtitle">
+        Describe what you're feeling and receive structured, responsible health information — instantly. Always for educational purposes.
+      </p>
+      <a href="#symptom-checker" class="hero-cta" id="hero-cta-btn">
+        Check My Symptoms
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="hero-visual">
+      <div class="pulse-ring r1"></div>
+      <div class="pulse-ring r2"></div>
+      <div class="pulse-ring r3"></div>
+      <div class="hero-card floating">
+        <div class="hcard-icon">❤️</div>
+        <div class="hcard-text">
+          <strong>Heart Rate</strong>
+          <span>72 bpm — Normal</span>
+        </div>
+      </div>
+      <div class="hero-card floating delay-1">
+        <div class="hcard-icon">🌡️</div>
+        <div class="hcard-text">
+          <strong>Temperature</strong>
+          <span>98.6°F — Healthy</span>
+        </div>
+      </div>
+      <div class="hero-card floating delay-2">
+        <div class="hcard-icon">🩸</div>
+        <div class="hcard-text">
+          <strong>Blood Pressure</strong>
+          <span>120/80 — Optimal</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-inner">
+      <div class="section-label">Simple Process</div>
+      <h2 class="section-title">How MediGuide AI Works</h2>
+      <div class="steps-grid">
+        <div class="step-card" id="step-1">
+          <div class="step-num">01</div>
+          <div class="step-icon">✍️</div>
+          <h3>Describe Symptoms</h3>
+          <p>Enter your symptoms in plain language. Be as detailed as possible for better results.</p>
+        </div>
+        <div class="step-card" id="step-2">
+          <div class="step-num">02</div>
+          <div class="step-icon">🔍</div>
+          <h3>AI Analysis</h3>
+          <p>Our intelligent engine maps your symptoms against a medical knowledge base.</p>
+        </div>
+        <div class="step-card" id="step-3">
+          <div class="step-num">03</div>
+          <div class="step-icon">📋</div>
+          <h3>Structured Report</h3>
+          <p>Receive a clear, structured report with possible conditions, severity, and next steps.</p>
+        </div>
+        <div class="step-card" id="step-4">
+          <div class="step-num">04</div>
+          <div class="step-icon">🏥</div>
+          <h3>Seek Care</h3>
+          <p>Follow the guidance on when to see a doctor or seek emergency care immediately.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SYMPTOM CHECKER ── -->
+  <section class="checker-section" id="symptom-checker">
+    <div class="checker-inner">
+      <div class="checker-header">
+        <div class="section-label">AI Health Assistant</div>
+        <h2 class="section-title">Symptom Checker</h2>
+        <p class="checker-subtext">Type your symptoms below. The more detail you provide, the better the analysis.</p>
+      </div>
+
+      <div class="checker-layout">
+        <!-- Input Panel -->
+        <div class="input-panel" id="input-panel">
+          <div class="input-card">
+            <label for="symptoms-input" class="input-label">
+              <span class="label-icon">🩺</span>
+              Describe Your Symptoms
+            </label>
+            <textarea
+              id="symptoms-input"
+              class="symptoms-textarea"
+              placeholder="Example: I have a persistent headache for 3 days, mild fever around 100°F, sore throat, and feel very tired..."
+              rows="6"
+              maxlength="1000"
+            ></textarea>
+            <div class="char-counter"><span id="char-count">0</span> / 1000</div>
+
+            <div class="quick-symptoms">
+              <p class="quick-label">Quick add common symptoms:</p>
+              <div class="quick-tags" id="quick-tags">
+                <button class="quick-tag" data-symptom="fever">🌡️ Fever</button>
+                <button class="quick-tag" data-symptom="headache">🤕 Headache</button>
+                <button class="quick-tag" data-symptom="cough">😮‍💨 Cough</button>
+                <button class="quick-tag" data-symptom="fatigue">😴 Fatigue</button>
+                <button class="quick-tag" data-symptom="nausea">🤢 Nausea</button>
+                <button class="quick-tag" data-symptom="sore throat">😬 Sore Throat</button>
+                <button class="quick-tag" data-symptom="chest pain">💔 Chest Pain</button>
+                <button class="quick-tag" data-symptom="shortness of breath">💨 Shortness of Breath</button>
+                <button class="quick-tag" data-symptom="dizziness">😵 Dizziness</button>
+                <button class="quick-tag" data-symptom="abdominal pain">🫁 Abdominal Pain</button>
+                <button class="quick-tag" data-symptom="rash">🔴 Rash</button>
+                <button class="quick-tag" data-symptom="muscle pain">💪 Muscle Pain</button>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn-clear" id="clear-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+                Clear
+              </button>
+              <button class="btn-analyze" id="analyze-btn">
+                <span id="btn-text">Analyze Symptoms</span>
+                <span id="btn-spinner" class="spinner hidden"></span>
+                <svg id="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+
+            <div class="disclaimer-note" id="disclaimer-note">
+              <span>⚠️</span>
+              <p>This tool is for <strong>educational purposes only</strong>. It does NOT provide medical diagnosis. Always consult a qualified healthcare professional.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="results-panel" id="results-panel">
+          <div class="results-placeholder" id="results-placeholder">
+            <div class="placeholder-icon">🔬</div>
+            <h3>Your Analysis Will Appear Here</h3>
+            <p>Enter your symptoms and click <strong>Analyze Symptoms</strong> to get a structured health report.</p>
+          </div>
+
+          <!-- Loading State -->
+          <div class="results-loading hidden" id="results-loading">
+            <div class="loading-animation">
+              <div class="loading-orb"></div>
+              <div class="loading-orb delay-1"></div>
+              <div class="loading-orb delay-2"></div>
+            </div>
+            <p class="loading-text">Analyzing your symptoms…</p>
+            <p class="loading-sub">Cross-referencing medical knowledge base</p>
+          </div>
+
+          <!-- Actual Results -->
+          <div class="results-content hidden" id="results-content">
+            <!-- Emergency Banner -->
+            <div class="emergency-banner hidden" id="emergency-banner">
+              <div class="emergency-icon">🚨</div>
+              <div class="emergency-text">
+                <strong>⚠️ This may be a medical emergency.</strong>
+                <span>Seek immediate medical attention. Call emergency services (911) now.</span>
+              </div>
+            </div>
+
+            <!-- Severity Badge -->
+            <div class="severity-row" id="severity-row">
+              <div class="severity-badge" id="severity-badge">
+                <span id="severity-icon">🟡</span>
+                <span id="severity-label">Moderate</span>
+              </div>
+              <p class="severity-reason" id="severity-reason"></p>
+            </div>
+
+            <!-- Possible Conditions -->
+            <div class="result-block" id="conditions-block">
+              <div class="block-header">
+                <span class="block-icon">🔍</span>
+                <h3>Possible Conditions</h3>
+              </div>
+              <div class="conditions-list" id="conditions-list"></div>
+            </div>
+
+            <!-- Next Steps -->
+            <div class="result-block" id="steps-block">
+              <div class="block-header">
+                <span class="block-icon">📋</span>
+                <h3>Recommended Next Steps</h3>
+              </div>
+              <ul class="steps-list" id="steps-list"></ul>
+            </div>
+
+            <!-- When to See a Doctor -->
+            <div class="result-block" id="doctor-block">
+              <div class="block-header">
+                <span class="block-icon">🏥</span>
+                <h3>When to See a Doctor</h3>
+              </div>
+              <ul class="steps-list doctor-list" id="doctor-list"></ul>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="result-disclaimer" id="result-disclaimer">
+              <span class="disclaimer-icon">ℹ️</span>
+              <p>This information is for <strong>educational purposes only</strong> and is not a medical diagnosis. Please consult a qualified healthcare professional for proper evaluation and treatment.</p>
+            </div>
+
+            <!-- Actions -->
+            <div class="result-actions">
+              <button class="btn-print" id="print-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Print / Save
+              </button>
+              <button class="btn-new-check" id="new-check-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+                New Check
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURES ── -->
+  <section class="features-section" id="features">
+    <div class="section-inner">
+      <div class="section-label">Why MediGuide AI</div>
+      <h2 class="section-title">Built for Responsible Health Guidance</h2>
+      <div class="features-grid">
+        <div class="feature-card" id="feat-1">
+          <div class="feat-icon-wrap teal">🧠</div>
+          <h3>AI-Powered Analysis</h3>
+          <p>Intelligent symptom mapping against a comprehensive medical knowledge base for accurate possible condition identification.</p>
+        </div>
+        <div class="feature-card" id="feat-2">
+          <div class="feat-icon-wrap violet">🛡️</div>
+          <h3>Safety-First Design</h3>
+          <p>Emergency warnings, severity classifications, and clear guidance on when to seek immediate care are always prioritized.</p>
+        </div>
+        <div class="feature-card" id="feat-3">
+          <div class="feat-icon-wrap amber">📊</div>
+          <h3>Structured Reports</h3>
+          <p>Every analysis follows a consistent, easy-to-read format with conditions, severity, next steps, and doctor guidance.</p>
+        </div>
+        <div class="feature-card" id="feat-4">
+          <div class="feat-icon-wrap rose">❤️</div>
+          <h3>Empathetic Responses</h3>
+          <p>Language is kept simple, friendly, and non-alarmist while being medically responsible and cautious.</p>
+        </div>
+        <div class="feature-card" id="feat-5">
+          <div class="feat-icon-wrap indigo">⚡</div>
+          <h3>Instant Results</h3>
+          <p>Get your structured health report in seconds — no waiting, no forms, no account required.</p>
+        </div>
+        <div class="feature-card" id="feat-6">
+          <div class="feat-icon-wrap green">🔒</div>
+          <h3>Private & Secure</h3>
+          <p>Your symptom data stays local — nothing is stored on external servers. Complete privacy guaranteed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DISCLAIMER SECTION ── -->
+  <section class="disclaimer-section-full" id="disclaimer-section">
+    <div class="section-inner">
+      <div class="disclaimer-card-full">
+        <div class="disc-icon">⚕️</div>
+        <h2>Important Medical Disclaimer</h2>
+        <p>MediGuide AI is designed exclusively for <strong>educational and informational purposes</strong>. It is <strong>not a substitute</strong> for professional medical advice, diagnosis, or treatment.</p>
+        <div class="disc-points">
+          <div class="disc-point">
+            <span>✓</span> Information provided does not constitute a medical diagnosis
+          </div>
+          <div class="disc-point">
+            <span>✓</span> No specific medications or dosages are prescribed
+          </div>
+          <div class="disc-point">
+            <span>✓</span> Always consult a licensed healthcare professional for medical concerns
+          </div>
+          <div class="disc-point">
+            <span>✓</span> In emergencies, call 911 or your local emergency number immediately
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">🩺</span>
+        <span class="logo-text">MediGuide<span class="logo-ai">AI</span></span>
+      </div>
+      <p class="footer-tagline">Your intelligent, responsible health companion.</p>
+      <p class="footer-legal">© 2026 MediGuide AI. For educational purposes only. Not a medical service.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
